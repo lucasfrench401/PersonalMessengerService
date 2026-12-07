@@ -1,0 +1,35 @@
+<%- include("partials/header") %>
+
+<p>
+  Total friends:
+  <strong><%= friends.length %></strong>
+</p>
+
+<title><%= pageTitle %></title>
+<link rel="stylesheet" href="/css/styles.css">
+<% if (friends.length === 0) { %>
+  <p>No other users are available to chat with yet.</p>
+<% } %>
+<div class="friend-grid"> 
+<p>Explore the friends in your list.</p>
+
+<% friends.forEach((friend) => { %>
+
+    <section>
+        <h2><%= friend.name %></h2>
+
+        <% if (friend.image) { %>
+            <img src="<%= friend.image %>" alt="<%= friend.name %>'s profile picture" width="100">
+        <% } %>
+
+        <p>
+            <a href="/chat/<%= encodeURIComponent(friend.id) %>">
+                Start Chat
+            </a>
+        </p>
+    </section>
+
+<% }); %>
+  </div>
+  
+<%- include("partials/footer") %>

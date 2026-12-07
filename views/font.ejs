@@ -1,0 +1,32 @@
+<%- include("partials/header") %>
+
+<section>
+  <h1><%= pageTitle %></h1>
+  <p>Choose how text appears throughout Personal Messenger.</p>
+
+  <form id="font-settings">
+    <p>
+      <label for="font-family">Font family</label>
+      <select id="font-family">
+        <option value="sans">Sans serif</option>
+        <option value="serif">Serif</option>
+        <option value="mono">Monospace</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="font-size">Text size</label>
+      <select id="font-size">
+        <option value="standard">Standard</option>
+        <option value="large">Large</option>
+        <option value="extra-large">Extra large</option>
+      </select>
+    </p>
+
+    <button type="submit">Save settings</button>
+  </form>
+
+  <p id="font-status" role="status"></p>
+</section>
+
+<%- include("partials/footer") %>

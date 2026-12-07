@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title><%= pageTitle %></title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <script src="/js/font-settings.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>P.M.S.</h1>
+        <h2>Personal Messenger Service</h2>
+
+        <p>Socializing without the distractions of social media.</p>
+
+        <nav aria-label="Main navigation">
+          <a href="/">Home</a> |   
+          <a href="/friends">Friends</a> |       
+          <a href="/blocked">Blocked Users</a> |          
+          <a href="/about">About</a> |
+          <a href="/support">Support</a> |
+          <a href="/font">Font</a>
+        </nav>
+        
+        <% if (signedInUser) { %>
+            <p>Signed in as <%= signedInUser.username %></p>
+            <form method="post" action="/logout">
+                <button type="submit">Sign out</button>
+            </form>
+        <% } else { %>
+            <p><a href="/login">Sign in</a></p>
+        <% } %>
+        
+        <img src="/images/logo.jpg" alt="Blocked Users" width="200" height="100">
+
+    </header>
+
+    <main>

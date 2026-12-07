@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat with <%= friend.name %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+
+
+<body>
+  <main>
+    <a href="/friends">Back to Friends</a>
+    <h1>Chat with <%= friend.name %></h1>
+
+    <section id="message-history" aria-label="Message history">
+      <% if (conversation.length === 0) { %>
+        <p>No messages yet. Say hello!</p>
+      <% } else { %>
+        <ul>
+          <% conversation.forEach((message) => { %>
+            <li>
+              <strong><%= message.senderId === currentUserId ? "You" : friend.name %>:</strong>
+              <%= message.content %>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </section>
+
+    <form action="/chat/<%= encodeURIComponent(friend.id) %>" method="post">
+      <label for="content">Message</label>
+      <textarea id="content" name="content" rows="3" maxlength="1000" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+
+    <form action="/blocked/<%= encodeURIComponent(friend.id) %>/block" method="post">
+      <button type="submit">Block <%= friend.name %></button>
+    </form>
+
+  </main>
+  <script src="/js/chat-refresh.js" defer></script>
+</body>
+
+</html>

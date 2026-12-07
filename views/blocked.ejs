@@ -1,0 +1,24 @@
+<%- include("partials/header") %>
+
+<section>
+  <h1><%= pageTitle %></h1>
+
+  <% if (blockedFriends.length === 0) { %>
+    <p>You haven’t blocked anyone.</p>
+  <% } else { %>
+    <ul>
+      <% blockedFriends.forEach((friend) => { %>
+        <li>
+          <strong><%= friend.name %></strong>
+          <form action="/blocked/<%= encodeURIComponent(friend.id) %>/unblock" method="post">
+            <button type="submit">Unblock <%= friend.name %></button>
+          </form>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+
+  <a href="/friends">Back to Friends</a>
+</section>
+
+<%- include("partials/footer") %>

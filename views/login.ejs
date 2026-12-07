@@ -1,0 +1,26 @@
+<%- include("partials/header") %>
+
+<section>
+  <h1><%= pageTitle %></h1>
+
+  <% if (error) { %>
+    <p role="alert"><%= error %></p>
+  <% } %>
+
+  <form method="post" action="/login">
+    <p>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
+    </p>
+    <p>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password"
+             autocomplete="current-password" required>
+    </p>
+    <button type="submit">Sign in</button>
+  </form>
+
+  <p><a href="/register">Create an account</a></p>
+</section>
+
+<%- include("partials/footer") %>
